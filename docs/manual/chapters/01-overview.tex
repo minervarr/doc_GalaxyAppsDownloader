@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{What Galaxy Apps Downloader Is}
+Galaxy Apps Downloader is a command-line program for the desktop that downloads APK files, the installable files of Android apps, directly from the servers that Samsung's Galaxy Store uses. It is a port to Python \parencite{pythondocs} of an earlier Android application whose source is kept, untouched, in the \texttt{old/} folder for reference. The program is installed under two names, \texttt{galaxyapps} and the short \texttt{gad}.
+
+\section{Main Features}
+\begin{itemize}
+  \item A guided wizard that starts when the program is run with no arguments.
+  \item Presets with real names, such as My Files or Samsung Internet, so that package names like \texttt{com.sec.android.app.myfiles} need not be memorized.
+  \item A picker for device models, with a saved list, and memory of the last device, Android version, and download folder.
+  \item Live progress, speed, and estimated time.
+  \item Resumable downloads, and a choice between skipping, overwriting, and keeping both files.
+  \item Downloading every Android-version build that Samsung still serves for an app.
+  \item A history of downloads, and \texttt{--json} output for scripts.
+\end{itemize}
+
+\section{What It Needs}
+Python 3.9 or newer and an Internet connection. Nothing else is required. If the optional Rich library \parencite{richdocs} is present, tables and progress bars are drawn more nicely; without it the program uses a plain progress bar.
+
+\section{Limits}
+Only packages that Samsung actually serves for the chosen device and Android level can be downloaded. Samsung may remove or change packages at any time, and its download addresses expire, so the program asks for a fresh one on every run. Downloading Samsung APKs may be subject to Samsung's terms of service; use the program only for apps that you are entitled to install.

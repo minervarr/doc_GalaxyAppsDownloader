@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Installing and Using the Program}\label{ch:usage}
+\section{Installing}
+On Arch Linux, open the file \texttt{galaxyapps-downloader-*.pkg.tar.zst} with the system software installer. It adds the commands \texttt{galaxyapps} and \texttt{gad}. The package recipe is in \texttt{packaging/arch}. On other systems, \texttt{uv tool install .} from the project folder installs the same commands \parencite{uvdocs}.
+
+\section{The Guided Way}
+Open a terminal and type \texttt{galaxyapps}. The wizard asks which app, which device model, and which Android level, then downloads the file into your download folder. It remembers your answers for next time.
+
+\section{Direct Commands}
+\begin{verbatim}
+galaxyapps download "My Files"
+galaxyapps download com.sec.android.app.myfiles -m SM-G970F -s 29
+galaxyapps info "Samsung Internet"
+galaxyapps apps notes
+\end{verbatim}
+The first command downloads a preset app. The second names the package, device model, and Android SDK level explicitly. The third shows what Samsung offers without downloading. The fourth searches the preset list for ``notes''.
+
+\section{Files and Names}
+Files are named \texttt{package-versionCode.apk}. If you omit the SDK level, the program starts at 34 and tries a few lower levels until Samsung returns a build, then tells you which one it used. An existing file is skipped unless you choose \texttt{--overwrite} (replace it) or \texttt{--rename} (keep both, as \texttt{name (1).apk}).
+
+\section{Interrupted Downloads}
+An interrupted download keeps a \texttt{.part} file. Run the same command again with \texttt{--resume} to continue it. Before the file is renamed to \texttt{.apk}, its size is checked against the size Samsung reported.
+
+\section{All Versions of One App}
+Samsung serves a different build for each Android level. \texttt{galaxyapps info Clock -m SM-S918B --all-versions} lists them, and adding \texttt{download} with \texttt{-y} fetches them all. The program scans SDK levels 19 to 37, one request each, and removes duplicates by version code.
+
+\section{Your Settings}
+Settings are kept in a JSON file: \texttt{\textasciitilde/.config/galaxyapps/config.json} on Linux, \texttt{\textasciitilde/Library/Application Support/galaxyapps/} on macOS, and \texttt{\%APPDATA\%\textbackslash galaxyapps\textbackslash} on Windows. The folder can be changed with the environment variable \texttt{GALAXYAPPS\_CONFIG\_DIR}. Use \texttt{galaxyapps config show} to see them and \texttt{galaxyapps config set download\_dir ~/APKs} to change one.

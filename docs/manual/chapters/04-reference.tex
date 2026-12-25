@@ -1,0 +1,41 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Command Reference}\label{ch:ref}
+Run \texttt{galaxyapps COMMAND --help} for the options of one command. Every command accepts \texttt{--json} (one JSON document on standard output), \texttt{-q}/\texttt{--quiet}, and \texttt{--no-color}, except \texttt{models} and \texttt{config}. Errors go to standard error and the exit status is non-zero.
+
+\section{wizard}
+Guided, interactive download. This is the default when no command is given.
+
+\section{download}
+\texttt{galaxyapps download [packages \ldots{}]} downloads one or more packages or preset names.
+\begin{description}
+  \item[\texttt{-m}, \texttt{--model MODEL}] Device model, for example \texttt{SM-G970F}.
+  \item[\texttt{-s}, \texttt{--sdk SDK}] Android SDK level, for example 34.
+  \item[\texttt{-o}, \texttt{--output DIR}] Destination folder.
+  \item[\texttt{-y}, \texttt{--yes}] Skip the confirmation.
+  \item[\texttt{--all-sdks}, \texttt{--all-versions}] Download every distinct version served across SDK levels.
+  \item[\texttt{--overwrite}, \texttt{--resume}, \texttt{--rename}] Mutually exclusive handling of an existing file or \texttt{.part} file.
+  \item[\texttt{--timeout SECONDS}] Network timeout.
+\end{description}
+
+\section{info}
+\texttt{galaxyapps info PACKAGE} looks up an APK without downloading. It accepts \texttt{-m}, \texttt{-s}, \texttt{--all-versions}, and \texttt{--timeout}.
+
+\section{apps}
+\texttt{galaxyapps apps [QUERY]} lists the bundled presets, optionally filtered by name, package, or category.
+
+\section{models}
+\texttt{models list} (default), \texttt{models add MODEL \ldots{}}, \texttt{models remove MODEL \ldots{}}, and \texttt{models reset} manage the saved device models.
+
+\section{config}
+\texttt{config show} (default), \texttt{config get KEY}, \texttt{config set KEY VALUE}, \texttt{config reset}, and \texttt{config path}. Keys include \texttt{download\_dir}, \texttt{last\_device\_model}, \texttt{last\_sdk\_version}, and the \texttt{api.*} profile values.
+
+\section{history}
+\texttt{galaxyapps history [-n LIMIT] [--clear] [-y]} shows the last 20 downloads by default, or deletes the history.
+
+\section{last}
+\texttt{galaxyapps last} shows the last used device model and SDK level.
+
+\section{Scripting Example}
+\begin{verbatim}
+galaxyapps download com.sec.android.app.sbrowser -m SM-G970F -s 29 -y --json
+\end{verbatim}

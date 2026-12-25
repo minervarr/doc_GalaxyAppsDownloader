@@ -1,0 +1,20 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:arch}
+The program is the Python package \texttt{galaxyapps}, with no required dependencies.
+
+\section{Modules}
+\begin{description}
+  \item[\texttt{api.py}] Builds the request URL for Samsung's stub endpoint (\texttt{https://vas.samsungapps.com/stub/stubDownload.as}), performs the lookup, and parses the XML answer with \texttt{xml.etree.ElementTree} into version, version code, size, product name, and download URL. A \texttt{resultCode} of 0 means that Samsung has no download for the chosen profile.
+  \item[\texttt{cli.py}] The \texttt{argparse} commands, the wizard, and the glue between the other modules. It is the entry point of both installed commands.
+  \item[\texttt{config.py}] The JSON configuration, including the \texttt{api} device-profile block, and the download history (the last 500 entries, in \texttt{history.json}).
+  \item[\texttt{download.py}] Streaming download, \texttt{.part} files, resume with an HTTP \texttt{Range} request, collision handling, and size verification.
+  \item[\texttt{presets.py}] The bundled app presets and device models, checked against the live service with an SM-G970F and SDK 29 profile.
+  \item[\texttt{ui.py}] Output: Rich if available, plain ANSI otherwise; progress, speed, and ETA.
+  \item[\texttt{validation.py}] Validation of model names, SDK levels, and package names.
+\end{description}
+
+\section{Request Flow}
+A download resolves the app name to a package, validates the model and SDK, asks the stub endpoint for the build, and then streams the APK from Samsung's content network. The request carries the package, the model, the SDK level, and the profile in the \texttt{api} configuration block (mobile country code, network code, country-specific code, system identifier, caller identifier, ABI type, and an extra key). These values mirror the original Android app and are configurable, for instance with \texttt{galaxyapps config set api.csc DBT}.
+
+\section{Differences from the Android App}
+The port parses XML properly instead of using regular expressions, uses the product-name and content-size fields that the app ignored, keeps the profile configurable, and adds resume, history, presets, and machine-readable output.

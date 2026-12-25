@@ -1,0 +1,25 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:dev}
+\section{Setup}
+\begin{verbatim}
+uv sync --extra rich
+uv run galaxyapps --help
+\end{verbatim}
+Without \texttt{uv}, the package can be run in place with \texttt{python -m galaxyapps}. The build backend is Hatchling; \texttt{python -m build --wheel} produces an installable wheel.
+
+\section{Tests}
+\begin{verbatim}
+uv run python -m unittest discover -s tests -v
+\end{verbatim}
+The 46 tests need no network; one of them starts a local HTTP server. They cover the API parser, the command line, configuration and history, downloads (resume, overwrite, rename), the presets, and validation. They use only \texttt{unittest}, so no test runner has to be installed; when running without \texttt{uv}, set \texttt{PYTHONPATH=.}.
+
+\section{Packaging}
+\texttt{packaging/arch/PKGBUILD} builds a wheel from the local tree and installs it into \texttt{/usr}. Run \texttt{makepkg -f} inside \texttt{packaging/arch} to obtain the \texttt{.pkg.tar.zst} package. The build needs \texttt{python-build}, \texttt{python-installer}, and \texttt{python-hatchling}.
+
+\section{Rules for Contributors}
+\begin{itemize}
+  \item Keep the runtime dependency list empty; Rich stays optional.
+  \item Stay compatible with Python 3.9.
+  \item Keep the \texttt{old/} folder untouched.
+  \item Add a test for each fixed bug and each new option.
+\end{itemize}
