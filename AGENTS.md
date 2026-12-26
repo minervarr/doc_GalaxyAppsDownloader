@@ -1,4 +1,5 @@
 # CLAUDE.md
+> UPDATE 2026-12-26: the CLI (`cli.py ui.py config.py __main__.py`) and `pyproject.toml`/`uv.lock` moved to `test_GalaxyAppsDownloader/cli/` (module `galaxyapps_cli`); `src_` keeps only the core (`api validation download presets`) plus `LICENSE` and `ESSENCE.tex`. See ESTRUCTURA.tex.
 
 > SPLIT LAYOUT (2026-12-25). GalaxyAppsDownloader is now three sibling repositories, none inside another:
 > `src_GalaxyAppsDownloader` (`galaxyapps/` package, `pyproject.toml`, `uv.lock`, `packaging/arch/PKGBUILD`, `old/` = legacy Android app sources without its tests/README),

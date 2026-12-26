@@ -3,11 +3,11 @@
 \usepackage[T1]{fontenc}
 \begin{document}
 \section*{galaxy-apps-downloader: repository structure}
-Every project has three repositories: source (code and license only), tests and documentation.
+Every project has three repositories: source (essential code and license only), tests and documentation.
 \begin{itemize}
-\item \texttt{src_GalaxyAppsDownloader}: main source (portable code and the default Linux build);
-\item \texttt{test_GalaxyAppsDownloader}: tests, examples, prototypes and demonstration applications (not products);
-\item \texttt{doc_GalaxyAppsDownloader}: documentation.
+\item \texttt{src\_GalaxyAppsDownloader}: reusable core, package \texttt{galaxyapps} (\texttt{api}, \texttt{validation}, \texttt{download}, \texttt{presets}), \texttt{LICENSE}, \texttt{ESSENCE.tex};
+\item \texttt{test\_GalaxyAppsDownloader}: the 46 unit tests, the developer command-line front end \texttt{cli/galaxyapps\_cli} (\texttt{cli}, \texttt{ui}, \texttt{config}) with its \texttt{pyproject.toml} and \texttt{uv.lock}, \texttt{packaging/arch/PKGBUILD}, \texttt{old\_android/} (obsolete Android application);
+\item \texttt{doc\_GalaxyAppsDownloader}: documentation.
 \end{itemize}
-Moved to the test repository because it is not a product: old\_android/ (obsolete Android application).
+Path map (2026-12-26): \texttt{galaxyapps/\{cli,ui,config,\_\_main\_\_\}.py} $\to$ \texttt{test\_/cli/galaxyapps\_cli/}; \texttt{pyproject.toml}, \texttt{uv.lock} $\to$ \texttt{test\_/cli/}. The module \texttt{galaxyapps.cli} is now \texttt{galaxyapps\_cli.cli}; run it with \texttt{PYTHONPATH=src\_GalaxyAppsDownloader:test\_GalaxyAppsDownloader/cli python3 -m galaxyapps\_cli}, or install the Arch package (commands \texttt{galaxyapps} and \texttt{gad}).
 \end{document}
